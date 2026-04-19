@@ -1,58 +1,295 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Sample Table</title> //sample title
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DisciplineFit — Product Blueprint</title>
     <style>
-        table {
-            width: 60%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            font-family: Arial, sans-serif;
+        :root {
+            color-scheme: light;
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #1d2433;
+            --muted: #4f5b73;
+            --line: #dfe5f0;
+            --accent: #3b82f6;
+            --ok: #0f9d58;
+            --warn: #ef6c00;
+            --bad: #d93025;
         }
-        th, td {
-            border: 1px solid #444;
-            padding: 10px;
-            text-align: left;
+
+        * {
+            box-sizing: border-box;
         }
-        th {
-            background-color: #f2f2f2;
+
+        body {
+            margin: 0;
+            font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
         }
-        tr:nth-child(even) {
-            background-color: #fafafa;
+
+        .container {
+            width: min(980px, 92vw);
+            margin: 32px auto 64px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #111827, #1f3b75);
+            color: #fff;
+            border-radius: 16px;
+            padding: 26px 22px;
+            box-shadow: 0 12px 28px rgba(17, 24, 39, 0.22);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+        }
+
+        .subtitle {
+            margin: 0;
+            opacity: 0.95;
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+            color: #10244d;
+        }
+
+        h3 {
+            margin: 14px 0 8px;
+            font-size: 0.98rem;
+            color: #16326a;
+        }
+
+        p,
+        li {
+            color: var(--muted);
+        }
+
+        ul {
+            margin: 8px 0 0;
+            padding-left: 1.2rem;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .pill {
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.86rem;
+            border: 1px solid var(--line);
+            background: #fff;
+        }
+
+        .pill.ok {
+            color: var(--ok);
+            border-color: #b7e4c7;
+            background: #eefaf2;
+        }
+
+        .pill.warn {
+            color: var(--warn);
+            border-color: #f7d2ac;
+            background: #fff6ed;
+        }
+
+        .pill.bad {
+            color: var(--bad);
+            border-color: #f2b8b5;
+            background: #fff0ef;
+        }
+
+        .timeline {
+            border-left: 3px solid #cad6ee;
+            margin: 8px 0 0 4px;
+            padding-left: 14px;
+        }
+
+        .timeline p {
+            margin: 9px 0;
+        }
+
+        .truth {
+            border: 1px solid #bfd6ff;
+            background: #ecf4ff;
+            color: #123066;
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        @media (min-width: 860px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .span-2 {
+                grid-column: span 2;
+            }
         }
     </style>
 </head>
 <body>
+    <main class="container">
+        <section class="hero">
+            <h1>📱 DISCIPLINEFIT — Full Product Details</h1>
+            <p class="subtitle">A personal discipline, food-control, workout, and weight-tracking app for Android (Xiaomi HyperOS): battery-safe, honest, and sustainable.</p>
+        </section>
 
-<h2>Employee Information Table</h2>
+        <section class="grid" aria-label="DisciplineFit specification">
+            <article class="card span-2">
+                <h2>1️⃣ Core Philosophy</h2>
+                <p>This system is built on discipline, not guilt.</p>
+                <div class="pill-row">
+                    <span class="pill bad">❌ No fake promises</span>
+                    <span class="pill bad">❌ No extreme dieting</span>
+                    <span class="pill bad">❌ No punishment by weight</span>
+                    <span class="pill ok">✅ Food awareness</span>
+                    <span class="pill ok">✅ Next-day corrective exercise</span>
+                    <span class="pill ok">✅ Habit consistency + calm UX</span>
+                </div>
+            </article>
 
-<table>
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Department</th>
-        <th>Email</th>
-    </tr>
-    <tr>
-        <td>001</td>
-        <td>Alice Johnson</td>
-        <td>HR</td>
-        <td>alice.johnson@example.com</td>
-    </tr>
-    <tr>
-        <td>002</td>
-        <td>Michael Smith</td>
-        <td>Finance</td>
-        <td>michael.smith@example.com</td>
-    </tr>
-    <tr>
-        <td>003</td>
-        <td>Sara Lopez</td>
-        <td>IT</td>
-        <td>sara.lopez@example.com</td>
-    </tr>
-</table>
+            <article class="card">
+                <h2>🍽️ Food System</h2>
+                <ul>
+                    <li>User enters a food name.</li>
+                    <li>App checks an online food database.</li>
+                    <li>Shows food image, oil level (Low/Medium/High), and healthy/unhealthy label.</li>
+                    <li>Healthy food: added to chart.</li>
+                    <li>Unhealthy food: blocked, warning shown, + next-day exercise scheduled.</li>
+                </ul>
+                <div class="pill-row">
+                    <span class="pill ok">✔ No guessing</span>
+                    <span class="pill ok">✔ App decides clearly</span>
+                </div>
+            </article>
 
+            <article class="card">
+                <h2>🏋️ Workout System</h2>
+                <h3>Progressive levels</h3>
+                <ul>
+                    <li>Beginner (Day 1–7)</li>
+                    <li>Improver (Day 8–21)</li>
+                    <li>Consistent (Day 22+)</li>
+                </ul>
+                <h3>Structure</h3>
+                <ul>
+                    <li>Cardio, legs, core, and full-body sessions.</li>
+                    <li>Corrective workout appears next day only.</li>
+                    <li>+5 minutes, capped at 15 minutes/day, cannot stack.</li>
+                    <li>Completion requires real motion via sensors.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>📡 Sensor + Battery (HyperOS-safe)</h2>
+                <ul>
+                    <li>Uses accelerometer + step counter.</li>
+                    <li>Runs in a foreground service.</li>
+                    <li>Designed for battery saver and lock-screen workout tracking.</li>
+                    <li>Xiaomi setup: Auto-start ON + Battery no restriction.</li>
+                    <li>Google Play policy-compliant foreground behavior.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>⚖️ Weight System (Honest)</h2>
+                <ul>
+                    <li>Phone alone cannot measure body weight directly.</li>
+                    <li>Weight entry is manual, or synced from Google Fit / supported smart scales.</li>
+                    <li>Weight is used for trends and progress reflection only.</li>
+                    <li>Weight is never used for punishment or pressure.</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>📊 Reports + 🎧 Guidance</h2>
+                <h3>Weekly report</h3>
+                <ul>
+                    <li>Workouts completed</li>
+                    <li>Discipline consistency</li>
+                    <li>Short motivation message</li>
+                </ul>
+                <h3>Monthly report</h3>
+                <ul>
+                    <li>Healthy foods logged / unhealthy foods blocked</li>
+                    <li>Workout + extra workout totals</li>
+                    <li>Weight trend (start → end) + one calm insight</li>
+                </ul>
+                <h3>Voice prompts (optional)</h3>
+                <p>“Workout started”, “Keep moving”, “Halfway done”, “Workout complete”.</p>
+            </article>
+
+            <article class="card span-2">
+                <h2>🌅 Daily User Flow</h2>
+                <div class="timeline">
+                    <p><strong>Morning:</strong> Open app → see today’s plan and any corrective exercise from yesterday.</p>
+                    <p><strong>Eating:</strong> Type food → app approves and logs, or blocks and schedules correction.</p>
+                    <p><strong>Workout:</strong> Tap start → sensors verify movement → completion unlocked by real activity.</p>
+                    <p><strong>Night:</strong> No guilt screens, no force. The next day adjusts automatically.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h2>🧱 Data + Tech Stack</h2>
+                <ul>
+                    <li>Local storage: Room (SQLite)</li>
+                    <li>Offline + private histories (food/workout/weight)</li>
+                    <li>Kotlin, XML + Material 3</li>
+                    <li>Volley networking, Glide images</li>
+                    <li>SensorManager + Foreground Service</li>
+                    <li>Optional Google Fit sync</li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <h2>📲 Installation + Honest Limits</h2>
+                <h3>Setup</h3>
+                <ul>
+                    <li>Install Android Studio on PC/laptop.</li>
+                    <li>Enable Developer options + USB debugging on Xiaomi device.</li>
+                    <li>Run app, grant permissions, set Battery to No restrictions, Auto-start ON.</li>
+                    <li>After setup, daily use does not require PC.</li>
+                </ul>
+                <h3>Limitations</h3>
+                <ul>
+                    <li>No direct weight measurement from phone hardware.</li>
+                    <li>Food databases may miss homemade Indian items.</li>
+                    <li>Direct Bluetooth scale integration varies by brand.</li>
+                </ul>
+            </article>
+
+            <article class="card span-2">
+                <h2>🔟 Final Truth</h2>
+                <p>This is not a crash diet app, fake AI scanner, or punishment tracker. It is a real discipline system for real life: calm, corrective, and sustainable.</p>
+                <p class="truth">Results follow from consistent behavior—not app magic. Discipline compounds.</p>
+            </article>
+        </section>
+    </main>
 </body>
 </html>
-
